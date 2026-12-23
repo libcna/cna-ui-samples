@@ -3,9 +3,12 @@
 // the right. Not a port of the shell of Ensemble8, which needs Lucene for its search and a WebView for its pages.
 //
 // usage: ensemble8 [Category/Name]   opens that sample, for example "Layout/HBox"
+#include <algorithm>
+#include <functional>
 #include <map>
 #include <memory>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include <CNAUI/application/Application.hpp>
@@ -34,21 +37,36 @@ public:
     {
         auto root = std::make_shared<TreeItem<std::string>>("Samples");
         root->setExpanded(true);
+        // The categories nest at "/" as in Ensemble8 ("Animation/Transitions" lies in "Animation"); all in the order of
+        // their names.
+        std::vector<std::size_t> order(ensemble::samples().size());
+        for (std::size_t i = 0; i < order.size(); ++i)
+            order[i] = i;
+        std::ranges::sort(order, [](std::size_t a, std::size_t b) {
+            const auto& x = ensemble::samples()[a];
+            const auto& y = ensemble::samples()[b];
+            return std::tie(x.category, x.name) < std::tie(y.category, y.name);
+        });
         std::map<std::string, std::shared_ptr<TreeItem<std::string>>> categories;
-        for (std::size_t i = 0; i < ensemble::samples().size(); ++i)
+        const std::function<std::shared_ptr<TreeItem<std::string>>(const std::string&)> category = [&](const std::string& path) {
+            auto& found = categories[path];
+            if (!found)
+            {
+                const auto slash = path.rfind('/');
+                found = std::make_shared<TreeItem<std::string>>(slash == std::string::npos ? path : path.substr(slash + 1));
+                found->setExpanded(true);
+                (slash == std::string::npos ? root : category(path.substr(0, slash)))->getChildren().add(found);
+            }
+            return found;
+        };
+        byIndex_.resize(order.size());
+        for (const std::size_t i : order)
         {
             const auto& info = ensemble::samples()[i];
-            auto& category = categories[info.category];
-            if (!category)
-            {
-                category = std::make_shared<TreeItem<std::string>>(info.category);
-                category->setExpanded(true);
-                root->getChildren().add(category);
-            }
             auto item = std::make_shared<TreeItem<std::string>>(info.name);
-            category->getChildren().add(item);
+            category(info.category)->getChildren().add(item);
             items_[item.get()] = i;
-            byIndex_.push_back(item);
+            byIndex_[i] = item;
         }
 
         auto tree = std::make_shared<TreeView<std::string>>(root);
