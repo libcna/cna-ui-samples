@@ -19,9 +19,9 @@ for the port, nothing of the runtime of JavaFX.
 |---|---|---|
 | Animation | all 13 | |
 | Controls | all 38 others | HTMLEditor and WebView: no WebView in CNAUI |
-| Graphics 2d | the 10 shapes, 5 effects, 3 paints | |
+| Graphics 2d | all 30 | |
 | Layout | all 8 | |
-| Charts, Graphics 2d (others), Language, Scene graph | not yet | |
+| Charts, Language, Scene graph | not yet | |
 | Graphics 3d | | 3D is not there yet (HANDOFF of CNAUI, section 8) |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
@@ -37,5 +37,6 @@ Each sample was compared with the original running in JavaFX 21. Known differenc
 - Menu leaves out the part of the original that runs on a Mac only: CNAUI has no system menu bar.
 - DialogApp shows the type and message of the exception where Java prints its stack trace.
 - SpinnerApp, HorizontalListView, TreeView and TableView use typed controls where Java uses raw ones.
-- TextFlow: CNAUI lays out only the texts of a text flow, so the rectangle, button and image of the second flow lie at its
-  top left corner instead of between the words (an open item of CNAUI).
+- Image Creation loads its second image from java.com; CNAUI reads images from files only, so it stays empty (it does in
+  JavaFX too when the network is closed, as it was for the comparison).
+- Colorful Circles moves its circles to random places, so no two runs look alike, in either toolkit.

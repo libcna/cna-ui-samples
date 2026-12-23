@@ -21,9 +21,10 @@ Monkey Tester would need its own decision once its license is checked. A reposit
 
 The repository expects `cna-ui` next to it, and CNAUI expects its own siblings (`cna`, `sharp-runtime`, `easy-gl`,
 `meta-gl`) next to itself; `cna-ui/tools/setup_environment.sh` prepares a machine. The ports need CNAUI from branch
-`claude/cnaui-2d-parity` at `b772ab8` or later: what porting them showed missing was added there (a modifiable list
+`claude/cnaui-2d-parity` at `895cc4c` or later: what porting them showed missing was added there (a modifiable list
 of toggles in a `ToggleGroup`, `addAll` with one item, relative `url()` in style sheets, columns of texts showing
-other values). CNAUI and CNA are built as part of
+other values, nodes in a `TextFlow`, gradients with stops at lengths, blend modes on a Reach device, a `BorderPane`
+center that does not fit). CNAUI and CNA are built as part of
 this project, so the first build takes long.
 
 ```sh
