@@ -1,0 +1,12 @@
+{
+  "version": 4,
+  "cmakeMinimumRequired": {"major": 3, "minor": 25, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "default", "displayName": "The samples with CNAUI and CNA (RelWithDebInfo)", "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo", "CMAKE_C_COMPILER_LAUNCHER": "ccache", "CMAKE_CXX_COMPILER_LAUNCHER": "ccache"}
+    }
+  ],
+  "buildPresets": [{"name": "default", "configurePreset": "default", "jobs": 4}]
+}
