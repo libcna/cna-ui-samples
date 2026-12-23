@@ -8,10 +8,12 @@ two can be read side by side.
 | Directory | Original | License | What it shows |
 |---|---|---|---|
 | [`fx-ui-controls`](fx-ui-controls) | [JonathanGiles/fx-ui-controls](https://github.com/JonathanGiles/fx-ui-controls) at `f9bb811` | MIT | every standard control of JavaFX, one sample each, with a console and a panel of settings |
+| [`hellofx`](hellofx) | [openjfx/samples](https://github.com/openjfx/samples) at `605de7f`, `CommandLine/Modular/Maven/hellofx` | BSD 3-Clause | an FXML document with a controller and a style sheet |
 
 Only samples under a permissive license (MIT, BSD, Apache 2.0) are ported, and none from the source tree of OpenJFX
 (`openjdk/jfx`, which holds Ensemble8 and the Monkey Tester): CNAUI is written without its source, and the samples keep
-to the same rule.
+to the same rule. A repository without a license is not ported either, as nobody may copy it: so far
+[jenkov/javafx-examples](https://github.com/jjenkov/javafx-examples).
 
 ## Building
 

@@ -16,3 +16,4 @@ endif()
 add_subdirectory("${CNAUI_ROOT}" cna-ui)
 
 add_subdirectory(fx-ui-controls)
+add_subdirectory(hellofx)

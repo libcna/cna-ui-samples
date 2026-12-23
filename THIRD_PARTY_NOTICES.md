@@ -6,5 +6,6 @@ next to each port, and the ports as works derived from them, keep the license of
 | Directory | Author | License |
 |---|---|---|
 | `fx-ui-controls` | Copyright (c) 2018 Jonathan Giles | MIT, see `fx-ui-controls/LICENSE` |
+| `hellofx` | Copyright (c) 2019, Gluon | BSD 3-Clause, see `hellofx/LICENSE` |
 
 The samples link CNAUI and CNA, which bring further components; see their own notices.
