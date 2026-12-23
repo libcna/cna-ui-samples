@@ -18,7 +18,7 @@ for the port, nothing of the runtime of JavaFX.
 | Category | Ported | Not possible with CNAUI |
 |---|---|---|
 | Animation | all 13 | |
-| Controls | 25 of 40 | HTMLEditor and WebView: no WebView in CNAUI |
+| Controls | all 38 others | HTMLEditor and WebView: no WebView in CNAUI |
 | Graphics 2d | the 10 shapes, 5 effects, 3 paints | |
 | Layout | all 8 | |
 | Charts, Graphics 2d (others), Language, Scene graph | not yet | |
@@ -31,4 +31,11 @@ Each sample was compared with the original running in JavaFX 21. Known differenc
 - The lines that `GridPane.setGridLinesVisible(true)` draws lie where JavaFX draws them, but are blue, JavaFX's grey.
 - Colours derived from `-fx-base` come from the style sheet of CNAUI, not from that of JavaFX: the track of a slider in
   the dark tool bar of Styled Tool Bar stays light.
-- ListViewCellFactory writes money as in the locale en-US (`$1,922.01`, `($12.34)`): C++ has no currency of a locale.
+- ListViewCellFactory and Text Formatter write money as in the locale en-US (`$1,922.01`, `($12.34)`): C++ has no
+  currency of a locale.
+- DatePicker has no menu of locales: the calendar of CNAUI is English and its weeks start on Monday.
+- Menu leaves out the part of the original that runs on a Mac only: CNAUI has no system menu bar.
+- DialogApp shows the type and message of the exception where Java prints its stack trace.
+- SpinnerApp, HorizontalListView, TreeView and TableView use typed controls where Java uses raw ones.
+- TextFlow: CNAUI lays out only the texts of a text flow, so the rectangle, button and image of the second flow lie at its
+  top left corner instead of between the words (an open item of CNAUI).
