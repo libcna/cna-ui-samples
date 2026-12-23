@@ -18,9 +18,10 @@ for the port, nothing of the runtime of JavaFX.
 | Category | Ported | Not possible with CNAUI |
 |---|---|---|
 | Animation | all 13 | |
+| Controls | 25 of 40 | HTMLEditor and WebView: no WebView in CNAUI |
 | Graphics 2d | the 10 shapes, 5 effects, 3 paints | |
 | Layout | all 8 | |
-| Charts, Controls, Graphics 2d (others), Language, Scene graph | not yet | |
+| Charts, Graphics 2d (others), Language, Scene graph | not yet | |
 | Graphics 3d | | 3D is not there yet (HANDOFF of CNAUI, section 8) |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
@@ -28,3 +29,6 @@ for the port, nothing of the runtime of JavaFX.
 Each sample was compared with the original running in JavaFX 21. Known differences:
 
 - The lines that `GridPane.setGridLinesVisible(true)` draws lie where JavaFX draws them, but are blue, JavaFX's grey.
+- Colours derived from `-fx-base` come from the style sheet of CNAUI, not from that of JavaFX: the track of a slider in
+  the dark tool bar of Styled Tool Bar stays light.
+- ListViewCellFactory writes money as in the locale en-US (`$1,922.01`, `($12.34)`): C++ has no currency of a locale.
