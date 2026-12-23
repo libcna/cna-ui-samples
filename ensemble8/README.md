@@ -1,0 +1,24 @@
+# ensemble8
+
+The samples of Ensemble8, the sample browser of JavaFX ([openjdk/jfx](https://github.com/openjdk/jfx),
+`apps/samples/Ensemble8`, commit `702ab6e`), ported to CNAUI one category after the other. Every source file of the
+samples carries the BSD 3-Clause License of Oracle (see `LICENSE`); only that directory of openjdk/jfx was checked out
+for the port, nothing of the runtime of JavaFX.
+
+- `java/` holds the original sources of the ported samples, `resources/` the images they load.
+- `src/samples/<category>/<Name>App.cpp` is `<Name>App.java`: the class keeps `createContent()` and, where the sample
+  animates, `play()` and `stop()`; `start()` and `main()` are left to the browser.
+- `src/EnsembleApp.cpp` is not a port: the shell of Ensemble8 needs Lucene for its search and a WebView for its pages.
+  It shows the ported samples in a tree; `ensemble8 Layout/GridPane` opens one at once.
+
+| Category | Ported | Not possible with CNAUI |
+|---|---|---|
+| Layout | all 8 | |
+| Animation, Charts, Controls, Graphics 2d, Language, Scene graph | not yet | |
+| Graphics 3d | | 3D is not there yet (HANDOFF of CNAUI, section 8) |
+| Media | | no MediaView or video in CNAUI |
+| Language: SwingInterop | | no Swing in C++ |
+
+Each sample was compared with the original running in JavaFX 21. Known differences:
+
+- The lines that `GridPane.setGridLinesVisible(true)` draws lie where JavaFX draws them, but are blue, JavaFX's grey.
