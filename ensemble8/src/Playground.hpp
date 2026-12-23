@@ -47,6 +47,16 @@ namespace ensemble
                     }};
         }
 
+        /// `@playground effect.color (name="Color")`: a property of a colour, as the colour of a shadow.
+        inline PlaygroundItem color(std::string name, cnaui::beans::property::Property<cnaui::scene::paint::Color>& property)
+        {
+            return {std::move(name), [&property] {
+                        auto picker = std::make_shared<cnaui::scene::control::ColorPicker>(property.get());
+                        picker->valueProperty().bindBidirectional(property);
+                        return picker;
+                    }};
+        }
+
         /// `@playground node.visible`
         inline PlaygroundItem flag(std::string name, cnaui::beans::property::Property<bool>& property)
         {

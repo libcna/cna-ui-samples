@@ -12,13 +12,13 @@ for the port, nothing of the runtime of JavaFX.
   It shows the ported samples in a tree whose categories nest as in Ensemble8; `ensemble8 Layout/GridPane` opens one
   at once.
 - The properties that a sample names with `@playground` are listed by its port (`playground()`), and the browser shows
-  an editor for each, as the shell of Ensemble8 does: a slider for a number, a colour picker for a paint, a check box
-  for a flag. Enumerations and lists (the line cap and dashes of the Line sample) get none.
+  an editor for each, as the shell of Ensemble8 does: a slider for a number, a colour picker for a paint or colour, a
+  check box for a flag. Enumerations and lists (the line cap and dashes of the Line sample) get none.
 
 | Category | Ported | Not possible with CNAUI |
 |---|---|---|
 | Animation | all 13 | |
-| Graphics 2d | the 10 shapes | |
+| Graphics 2d | the 10 shapes, 5 effects, 3 paints | |
 | Layout | all 8 | |
 | Charts, Controls, Graphics 2d (others), Language, Scene graph | not yet | |
 | Graphics 3d | | 3D is not there yet (HANDOFF of CNAUI, section 8) |
