@@ -10,6 +10,8 @@
 
 #include <CNAUI/scene/Parent.hpp>
 
+#include "Playground.hpp"
+
 namespace ensemble
 {
     using ParentPtr = std::shared_ptr<cnaui::scene::Parent>;
@@ -23,6 +25,8 @@ namespace ensemble
         /// For samples that animate: called once the content is shown, and when it goes away.
         virtual void play() {}
         virtual void stop() {}
+        /// What the source names with @playground, in its order.
+        virtual std::vector<PlaygroundItem> playground() { return {}; }
     };
     using SampleAppPtr = std::shared_ptr<SampleApp>;
 

@@ -16,6 +16,7 @@
 #include <CNAUI/scene/control/TreeView.hpp>
 #include <CNAUI/scene/layout/BorderPane.hpp>
 #include <CNAUI/scene/layout/StackPane.hpp>
+#include <CNAUI/scene/layout/VBox.hpp>
 #include <CNAUI/stage/Stage.hpp>
 
 #include "Sample.hpp"
@@ -24,6 +25,7 @@ using namespace cnaui;
 using namespace cnaui::scene::control;
 using cnaui::scene::layout::BorderPane;
 using cnaui::scene::layout::StackPane;
+using cnaui::scene::layout::VBox;
 
 class EnsembleApp : public application::Application
 {
@@ -55,7 +57,10 @@ public:
         title_ = std::make_shared<Label>("Choose a sample");
         title_->setStyle("-fx-font-size: 1.5em;");
         area_ = std::make_shared<StackPane>();
-        auto right = std::make_shared<BorderPane>(area_, title_, nullptr, nullptr, nullptr);
+        playground_ = std::make_shared<VBox>(4);
+        playground_->setPadding(geometry::Insets(0, 0, 0, 10));
+        playground_->setPrefWidth(220);
+        auto right = std::make_shared<BorderPane>(area_, title_, playground_, nullptr, nullptr);
         right->setPadding(geometry::Insets(10));
         auto layout = std::make_shared<BorderPane>(right, nullptr, nullptr, nullptr, tree);
 
@@ -86,10 +91,16 @@ private:
     {
         if (current_)
             current_->stop();
+        playground_->getChildren().clear(); // its editors are bound to the properties of the old sample
         const auto& info = ensemble::samples()[index];
         current_ = info.make();
         title_->setText(info.category + " / " + info.name);
         area_->getChildren().setAll(current_->createContent());
+        const auto items = current_->playground();
+        if (!items.empty())
+            playground_->getChildren().add(std::make_shared<Label>("Playground"));
+        for (const auto& item : items)
+            playground_->getChildren().addAll(std::make_shared<Label>(item.name), item.editor());
         current_->play();
     }
 
@@ -97,6 +108,7 @@ private:
     std::vector<std::shared_ptr<TreeItem<std::string>>> byIndex_;
     std::shared_ptr<Label> title_;
     std::shared_ptr<StackPane> area_;
+    std::shared_ptr<VBox> playground_;
     ensemble::SampleAppPtr current_;
 };
 

@@ -10,11 +10,15 @@ for the port, nothing of the runtime of JavaFX.
   animates, `play()` and `stop()`; `start()` and `main()` are left to the browser.
 - `src/EnsembleApp.cpp` is not a port: the shell of Ensemble8 needs Lucene for its search and a WebView for its pages.
   It shows the ported samples in a tree; `ensemble8 Layout/GridPane` opens one at once.
+- The properties that a sample names with `@playground` are listed by its port (`playground()`), and the browser shows
+  an editor for each, as the shell of Ensemble8 does: a slider for a number, a colour picker for a paint, a check box
+  for a flag. Enumerations and lists (the line cap and dashes of the Line sample) get none.
 
 | Category | Ported | Not possible with CNAUI |
 |---|---|---|
 | Layout | all 8 | |
-| Animation, Charts, Controls, Graphics 2d, Language, Scene graph | not yet | |
+| Graphics 2d | the 10 shapes | |
+| Animation, Charts, Controls, Graphics 2d (others), Language, Scene graph | not yet | |
 | Graphics 3d | | 3D is not there yet (HANDOFF of CNAUI, section 8) |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
