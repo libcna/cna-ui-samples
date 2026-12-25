@@ -10,7 +10,8 @@ for the port, nothing of the runtime of JavaFX.
   animates, `play()` and `stop()`; `start()` and `main()` are left to the browser.
 - `src/EnsembleApp.cpp` is not a port: the shell of Ensemble8 needs Lucene for its search and a WebView for its pages.
   It shows the ported samples in a tree whose categories nest as in Ensemble8; `ensemble8 Layout/GridPane` opens one
-  at once.
+  at once, and `ensemble8 "--still=Graphics 3d/3D Cubes"` shows the content of one alone in a window of its size with
+  its animations stopped, for a picture beside the first frame of the original.
 - The properties that a sample names with `@playground` are listed by its port (`playground()`), and the browser shows
   an editor for each, as the shell of Ensemble8 does: a slider for a number, a colour picker for a paint or colour, a
   check box for a flag. Enumerations and lists (the line cap and dashes of the Line sample) get none.
@@ -21,8 +22,8 @@ for the port, nothing of the runtime of JavaFX.
 | Controls | all 38 others | HTMLEditor and WebView: no WebView in CNAUI |
 | Graphics 2d | all 30 | |
 | Layout | all 8 | |
+| Graphics 3d | all 5 | |
 | Charts, Language, Scene graph | not yet | |
-| Graphics 3d | | 3D is not there yet (HANDOFF of CNAUI, section 8) |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
 
@@ -40,3 +41,10 @@ Each sample was compared with the original running in JavaFX 21. Known differenc
 - Image Creation loads its second image from java.com; CNAUI reads images from files only, so it stays empty (it does in
   JavaFX too when the network is closed, as it was for the comparison).
 - Colorful Circles moves its circles to random places, so no two runs look alike, in either toolkit.
+- 3D Sphere loads four maps of the earth; the checkout of Ensemble8 has two of them, the colours (`earth-d.jpg`) and the
+  lights of the night (`earth-l.jpg`). The original stops in `getResource()` without the others; the port leaves the
+  bump and specular maps empty, and so did the original for the comparison.
+- The five samples of Graphics 3d were compared in their first frames, the animations not started, with JavaFX's ES2
+  pipeline on Mesa: the same pictures, but for the edges of shapes (3D Sphere showed that CNAUI laid the latitudes of a
+  texture on a sphere by angle, where JavaFX lays them by height; fixed in CNAUI). Xylophone plays its notes, unheard
+  here without a sound device.

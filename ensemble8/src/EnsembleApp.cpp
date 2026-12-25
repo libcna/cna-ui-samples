@@ -87,6 +87,23 @@ public:
                 show(found->second);
         });
 
+        // --still=<category/name> shows the content of one sample alone in a window of its size, without starting its
+        // animations: its first frame, for a picture beside that of the original (not part of Ensemble8).
+        if (const auto still = getParameters().getNamed().find("still"); still != getParameters().getNamed().end())
+        {
+            for (std::size_t i = 0; i < byIndex_.size(); ++i)
+                if (ensemble::samples()[i].category + "/" + ensemble::samples()[i].name == still->second)
+                {
+                    current_ = ensemble::samples()[i].make();
+                    stage.setScene(std::make_shared<scene::Scene>(current_->createContent()));
+                    current_->stop(); // also what a sample starts itself, as 3D Sphere its rotation
+                    stage.setX(0);
+                    stage.setY(0);
+                    stage.show();
+                    return;
+                }
+        }
+
         // A sample named on the command line is opened at once.
         if (!getParameters().getUnnamed().empty())
             for (std::size_t i = 0; i < byIndex_.size(); ++i)

@@ -6,6 +6,7 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -53,6 +54,17 @@ namespace ensemble
             return {std::move(name), [&property] {
                         auto picker = std::make_shared<cnaui::scene::control::ColorPicker>(property.get());
                         picker->valueProperty().bindBidirectional(property);
+                        return picker;
+                    }};
+        }
+
+        /// `@playground material.diffuseColor`: a colour that may be null, as those of a PhongMaterial; null starts the picker
+        /// with black.
+        inline PlaygroundItem color(std::string name, cnaui::beans::property::Property<std::optional<cnaui::scene::paint::Color>>& property)
+        {
+            return {std::move(name), [&property] {
+                        auto picker = std::make_shared<cnaui::scene::control::ColorPicker>(property.get().value_or(cnaui::scene::paint::Color::BLACK));
+                        picker->valueProperty().addListener([&property](const auto&, const auto&, const cnaui::scene::paint::Color& now) { property.set(now); });
                         return picker;
                     }};
         }
