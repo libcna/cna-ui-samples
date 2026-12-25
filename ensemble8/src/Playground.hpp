@@ -4,6 +4,7 @@
 // editor for each: a slider for a number, a colour picker for a paint, a check box for a flag.
 #pragma once
 
+#include <cmath>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -15,6 +16,7 @@
 #include <CNAUI/scene/control/CheckBox.hpp>
 #include <CNAUI/scene/control/ColorPicker.hpp>
 #include <CNAUI/scene/control/Slider.hpp>
+#include <CNAUI/scene/control/TextField.hpp>
 #include <CNAUI/scene/paint/Paint.hpp>
 
 namespace ensemble
@@ -66,6 +68,28 @@ namespace ensemble
                         auto picker = std::make_shared<cnaui::scene::control::ColorPicker>(property.get().value_or(cnaui::scene::paint::Color::BLACK));
                         picker->valueProperty().addListener([&property](const auto&, const auto&, const cnaui::scene::paint::Color& now) { property.set(now); });
                         return picker;
+                    }};
+        }
+
+        /// `@playground axis.minorTickCount (max=16)`: a whole number.
+        inline PlaygroundItem integer(std::string name, cnaui::beans::property::Property<int>& property, int min, int max)
+        {
+            return {std::move(name), [&property, min, max] {
+                        auto slider = std::make_shared<cnaui::scene::control::Slider>(min, max, property.get());
+                        slider->setMajorTickUnit(1);
+                        slider->setSnapToTicks(true);
+                        slider->valueProperty().addListener([&property](const auto&, const auto&, double now) { property.set(static_cast<int>(std::lround(now))); });
+                        return slider;
+                    }};
+        }
+
+        /// `@playground chart.title`: a text.
+        inline PlaygroundItem text(std::string name, cnaui::beans::property::Property<std::string>& property)
+        {
+            return {std::move(name), [&property] {
+                        auto field = std::make_shared<cnaui::scene::control::TextField>(property.get());
+                        field->textProperty().bindBidirectional(property);
+                        return field;
                     }};
         }
 

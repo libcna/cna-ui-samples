@@ -23,7 +23,8 @@ for the port, nothing of the runtime of JavaFX.
 | Graphics 2d | all 30 | |
 | Layout | all 8 | |
 | Graphics 3d | all 5 | |
-| Charts, Language, Scene graph | not yet | |
+| Charts | 14 of 18 | Audio Area Chart and Audio Bar Chart stream an MP4 from oracle.com: CNAUI plays files and has no `AudioSpectrumListener` yet; Curve-Fitted Area Chart and Candle Stick Chart extend `AreaChart` and `XYChart` through their protected API, which CNAUI's charts do not offer yet |
+| Language, Scene graph | not yet | |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
 
@@ -44,6 +45,12 @@ Each sample was compared with the original running in JavaFX 21. Known differenc
 - 3D Sphere loads four maps of the earth; the checkout of Ensemble8 has two of them, the colours (`earth-d.jpg`) and the
   lights of the night (`earth-l.jpg`). The original stops in `getResource()` without the others; the port leaves the
   bump and specular maps empty, and so did the original for the comparison.
+- The playground of the charts reads their lines of `@playground` as they stand (`src/ChartPlayground.hpp`): a slider for
+  a number, a field for a text, a check box for a flag, as for the other samples; the sides of axes, legends and titles
+  (enumerations) and the data of a chart (a list) get none.
+- The charts were compared in their first frames with the originals in JavaFX 21. Their colours are CNAUI's own; the axes
+  choose the same ranges and units since CNAUI follows JavaFX's rule for them (c242a80), and the bubbles take the colours
+  their style sheet gives (d3115bf), both found by these ports. Bubble Chart and Stock Line Chart draw random data.
 - The five samples of Graphics 3d were compared in their first frames, the animations not started, with JavaFX's ES2
   pipeline on Mesa: the same pictures, but for the edges of shapes (3D Sphere showed that CNAUI laid the latitudes of a
   texture on a sphere by angle, where JavaFX lays them by height; fixed in CNAUI). Xylophone plays its notes, unheard
