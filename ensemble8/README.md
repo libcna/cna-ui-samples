@@ -23,7 +23,7 @@ for the port, nothing of the runtime of JavaFX.
 | Graphics 2d | all 30 | |
 | Layout | all 8 | |
 | Graphics 3d | all 5 | |
-| Charts | 14 of 18 | Audio Area Chart and Audio Bar Chart stream an MP4 from oracle.com: CNAUI plays files and has no `AudioSpectrumListener` yet; Curve-Fitted Area Chart and Candle Stick Chart extend `AreaChart` and `XYChart` through their protected API, which CNAUI's charts do not offer yet |
+| Charts | 16 of 18 | Audio Area Chart and Audio Bar Chart stream an MP4 from oracle.com: CNAUI plays files and has no `AudioSpectrumListener` yet. Curve-Fitted Area Chart and Candle Stick Chart extend `AreaChart` and `XYChart` through their protected API as in JavaFX; compared with JavaFX they differ in 428 and 943 of 200000 pixels (grid lines and shadows) |
 | Language, Scene graph | not yet | |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
