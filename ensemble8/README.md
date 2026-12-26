@@ -24,7 +24,7 @@ for the port, nothing of the runtime of JavaFX.
 | Layout | all 8 | |
 | Graphics 3d | all 5 | |
 | Charts | 16 of 18 | Audio Area Chart and Audio Bar Chart stream an MP4 from oracle.com: CNAUI plays files and has no `AudioSpectrumListener` yet. Curve-Fitted Area Chart and Candle Stick Chart extend `AreaChart` and `XYChart` through their protected API as in JavaFX; compared with JavaFX they differ in 428 and 943 of 200000 pixels (grid lines and shadows) |
-| Language | 5 of 6 others | FXML Login Demo is not ported yet; SwingInterop below |
+| Language | all 6 others | SwingInterop below |
 | Scene graph | all 10 | |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
@@ -51,6 +51,9 @@ Each sample was compared with the original running in JavaFX 21. Known differenc
 - KeyEvent removes the oldest line through the console's items, where Java removes it through the change it is told of:
   the list a change gives in CNAUI is to be read.
 - Stage and Advanced Stage keep the stages they open, as Java keeps a shown stage alive.
+- FXML Login Demo reads its documents from the resource directory, which stands for the root of the class path that the
+  original's `@/ensemble/...` names; its controllers are described in the `TypeRegistry`. As in the original, the pages
+  pile up in the group (its `removeAll()` gets no elements).
 - 3D Sphere loads four maps of the earth; the checkout of Ensemble8 has two of them, the colours (`earth-d.jpg`) and the
   lights of the night (`earth-l.jpg`). The original stops in `getResource()` without the others; the port leaves the
   bump and specular maps empty, and so did the original for the comparison.
