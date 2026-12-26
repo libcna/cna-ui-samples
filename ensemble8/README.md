@@ -24,7 +24,8 @@ for the port, nothing of the runtime of JavaFX.
 | Layout | all 8 | |
 | Graphics 3d | all 5 | |
 | Charts | 16 of 18 | Audio Area Chart and Audio Bar Chart stream an MP4 from oracle.com: CNAUI plays files and has no `AudioSpectrumListener` yet. Curve-Fitted Area Chart and Candle Stick Chart extend `AreaChart` and `XYChart` through their protected API as in JavaFX; compared with JavaFX they differ in 428 and 943 of 200000 pixels (grid lines and shadows) |
-| Language, Scene graph | not yet | |
+| Language | 5 of 6 others | FXML Login Demo is not ported yet; SwingInterop below |
+| Scene graph | all 10 | |
 | Media | | no MediaView or video in CNAUI |
 | Language: SwingInterop | | no Swing in C++ |
 
@@ -42,6 +43,14 @@ Each sample was compared with the original running in JavaFX 21. Known differenc
 - Image Creation loads its second image from java.com; CNAUI reads images from files only, so it stays empty (it does in
   JavaFX too when the network is closed, as it was for the comparison).
 - Colorful Circles moves its circles to random places, so no two runs look alike, in either toolkit.
+- Multi-Touch places its pictures at random, so no two runs look alike, in either toolkit.
+- Task and Service bind a table's items to the value of a task, null until it has finished: CNAUI shows no rows then, as
+  JavaFX does (it crashed before cna-ui d0eafbe). The task runs on a thread of its own, as `new Thread(task).start()` does.
+- String Binding parses its date as Java's non-lenient SimpleDateFormat("MM/dd/yyyy") does: digits of any number, the text
+  after the date ignored.
+- KeyEvent removes the oldest line through the console's items, where Java removes it through the change it is told of:
+  the list a change gives in CNAUI is to be read.
+- Stage and Advanced Stage keep the stages they open, as Java keeps a shown stage alive.
 - 3D Sphere loads four maps of the earth; the checkout of Ensemble8 has two of them, the colours (`earth-d.jpg`) and the
   lights of the night (`earth-l.jpg`). The original stops in `getResource()` without the others; the port leaves the
   bump and specular maps empty, and so did the original for the comparison.

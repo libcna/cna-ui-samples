@@ -233,5 +233,5 @@ namespace
         std::shared_ptr<NumberAxis> yAxis;
     };
 
-    const ensemble::Registration registration("Charts", "Curve-Fitted Area Chart", [] { return std::make_shared<CurveFittedAreaChartApp>(); });
+    const ensemble::Registration registration("Charts/Area", "Curve-Fitted Area Chart", [] { return std::make_shared<CurveFittedAreaChartApp>(); });
 }
